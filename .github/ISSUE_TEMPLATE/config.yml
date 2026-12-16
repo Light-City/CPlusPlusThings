@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "📖 在线阅读与全文检索 | Online 7-Language Tutorial Site"
+    url: "https://light-city.github.io/stories_things/zh/"
+    about: "在提问前可先在《C++那些事》官方网站检索最新修订版教程与代码示例（支持 7 种语言）。"
+  - name: "🎯 C++ 高频面试题总览 | C++ Interview Questions Hub"
+    url: "https://light-city.github.io/stories_things/zh/cpp-interview-questions/"
+    about: "查阅体系化整理的 C++ 语言机制、STL 源码、现代 C++ 与并发面试问答。"
+  - name: "💬 社区讨论与学习交流 | GitHub Discussions"
+    url: "https://github.com/Light-City/CPlusPlusThings/discussions"
+    about: "非代码 Bug 类的学习路线咨询、C++ 语法讨论欢迎前往 Discussions 交流。"

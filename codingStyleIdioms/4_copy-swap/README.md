@@ -1,3 +1,7 @@
+> 本文档由 [C++那些事网站](https://light-city.github.io/stories_things/cpp-idioms/copy-swap/) 同步生成，网站版本含多语言与更新排版。
+
+# C++ copy-and-swap 惯用法
+
 > 为什么我们需要复制和交换习惯？
 
 任何管理资源的类（包装程序，如智能指针）都需要实现big three。尽管拷贝构造函数和析构函数的目标和实现很简单。
@@ -201,4 +205,3 @@ A::smart_ptr<std::string> s4 = std::move(s1);
 - 如果是s4 = std::move(s1)，这样就会调用移动构造函数来初始化rhs（因为std::move(s1)是右值），所以这里没有深度拷贝，只有高效的数据转移。
 
 因此也可以称呼它为“统一赋值操作符”，因为它合并了"拷贝赋值"与"移动赋值"。
-

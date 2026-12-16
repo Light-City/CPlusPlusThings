@@ -1,0 +1,3 @@
+# Common compiler settings for CPlusPlusThings
+build --cxxopt=-Wall
+build --test_output=errors

@@ -2,8 +2,8 @@
 // Created by light on 19-12-12.
 //
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
-#include <malloc.h>
 int main() {
     char *str = (char *) malloc(7);
     strcpy(str, "toptal");

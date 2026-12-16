@@ -18,14 +18,14 @@ void (*pFun)(int);
 /**
  * @brief 代表一种新类型，不是变量！所以与上述的pFun不一样！
  */
-typedef void (*func)(void);
+typedef void (*VoidFuncPtr)(void);
 
 void myfunc(void) { cout << "asda" << endl; }
 
 void glFun(int a) { cout << a << endl; }
 int main() {
-  func pfun = myfunc; /*赋值*/
-  pfun();             /*调用*/
-  pFun = glFun;
+  VoidFuncPtr void_func = myfunc; /*赋值（typedef 定义的函数指针类型）*/
+  void_func();                    /*调用*/
+  pFun = glFun;                   /*直接定义的函数指针变量赋值*/
   (*pFun)(2);
 }

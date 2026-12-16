@@ -1,0 +1,38 @@
+name: "🐛 代码或编译问题 | Code / Build Bug Report"
+description: "反馈示例代码编译报错、未定义行为（UB）、内存问题或跨平台兼容性 Bug"
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！请注意：部分 `BUILD` 文件中标注了 `Don't panic if you get compilation errors` 的源文件属于**故意演示编译期错误**的教学示例。
+  - type: input
+    id: file_path
+    attributes:
+      label: "文件路径 / 相关在线章节 (File Path or Online URL)"
+      description: "请填写仓库内相对路径或在线文档链接"
+      placeholder: "例如：basic_content/const/const_num.cpp 或 https://light-city.github.io/stories_things/zh/cpp-things/const/"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: "编译器与系统环境 (Compiler, C++ Standard & OS)"
+      placeholder: "例如：Ubuntu 24.04 / GCC 13.2 / -std=c++20（或 macOS AppleClang 16）"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: "问题描述与复现输出 (Problem Description & Compiler Output)"
+      description: "请粘贴编译命令、报错信息或未定义行为分析"
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "期望行为或修正建议 (Expected Behavior / Suggested Fix)"
+    validations:
+      required: false

@@ -1,7 +1,35 @@
+# Build directories (CMake / Ninja / Make)
+build/
+out/
+cmake-build-*/
+compile_commands.json
+.cache/
+
+# Bazel artifacts
+bazel-*
+
+# Compiled binaries & object files
+*.o
+*.obj
+*.so
+*.dylib
+*.dll
+*.a
+*.lib
+*.exe
+*.out
+a.out
+*.dSYM/
 com.sh
-bazel-CPlusPlusThings
-bazel-bin
-bazel-out
-bazel-testlogs
-bazel-cplusplus_bazel
-.vscode
+
+# Editor & OS metadata
+.vscode/
+.idea/
+.claude/
+.cursor/
+.agents/
+.gemini/
+.DS_Store
+Thumbs.db
+*.swp
+*~

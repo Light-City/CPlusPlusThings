@@ -5,7 +5,7 @@
 #include <vector>
 #include <cstring>
 #include <fstream>
-#include <bits/unique_ptr.h>
+#include <memory>
 
 using namespace std;
 unique_ptr<vector<string>> read_lines_from_file(string &file_name) {

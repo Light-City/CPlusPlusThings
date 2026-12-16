@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: "C++那些事 (Stories About C Plus Plus / CPlusPlusThings)"
+message: "If you use this tutorial or code repository in your teaching, research, or technical articles, please cite it using the metadata below."
+type: software
+authors:
+  - alias: "Light-City"
+    name: "光城 (Light City)"
+    website: "https://light-city.github.io/"
+repository-code: "https://github.com/Light-City/CPlusPlusThings"
+url: "https://light-city.github.io/stories_things/"
+license: MIT
+keywords:
+  - "C++"
+  - "Modern C++"
+  - "C++11"
+  - "C++17"
+  - "C++20"
+  - "C++23"
+  - "STL Source Analysis"
+  - "Concurrency"
+  - "Design Patterns"

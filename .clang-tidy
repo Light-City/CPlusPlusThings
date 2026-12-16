@@ -1,0 +1,11 @@
+Checks: >
+  -*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  modernize-use-nullptr,
+  modernize-use-override,
+  performance-*,
+  readability-misleading-indentation
+WarningsAsErrors: ''
+HeaderFilterRegex: '.*'
+FormatStyle: file

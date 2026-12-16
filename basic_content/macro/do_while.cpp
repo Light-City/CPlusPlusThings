@@ -1,5 +1,5 @@
+#include <cstdlib>
 #include <iostream>
-#include <malloc.h>
 
 using namespace std;
 #define f1() cout << "f1()" << endl;

@@ -1,0 +1,6 @@
+module(
+    name = "cplusplus_things",
+    version = "2.0.0",
+)
+
+bazel_dep(name = "rules_cc", version = "0.0.17")

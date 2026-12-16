@@ -1,4 +1,6 @@
-# C++惯用法之enum class
+> 本文档由 [C++那些事网站](https://light-city.github.io/stories_things/cpp-idioms/enum-class/) 同步生成，网站版本含多语言与更新排版。
+
+# C++ enum class 强类型枚举
 
 在Effective modern C++中Item 10: Prefer scoped enums to unscoped enum，调到要用有范围的enum class代替无范围的enum。
 

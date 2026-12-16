@@ -18,6 +18,9 @@
 
 
 <p align="center">
+  <a href="https://github.com/Light-City/CPlusPlusThings/actions/workflows/ci.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/Light-City/CPlusPlusThings/ci.yml?style=flat-square&label=CI%20Build" alt="CI Build">
+  </a>
   <a href="https://github.com/Light-City/CPlusPlusThings/stargazers">
     <img src="https://img.shields.io/github/stars/Light-City/CPlusPlusThings?style=flat-square&color=yellow" alt="GitHub Stars">
   </a>
@@ -27,13 +30,16 @@
   <a href="https://github.com/Light-City/CPlusPlusThings/issues">
     <img src="https://img.shields.io/github/issues/Light-City/CPlusPlusThings?style=flat-square&color=red" alt="GitHub Issues">
   </a>
-  <a href="LICENSE">
-    <img src="https://img.shields.io/github/license/Light-City/CPlusPlusThings?style=flat-square&color=green" alt="License">
+  <a href="./LICENSE">
+    <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="MIT License">
+  </a>
+  <a href="https://light-city.github.io/stories_things/zh/">
+    <img src="https://img.shields.io/badge/docs-7%20Languages-purple?style=flat-square" alt="Online Docs">
   </a>
 </p>
 
 <p align="center">
-  <strong>C++ 那些事 | 从入门到进阶的 C++ 学习之旅 | 深入理解现代 C++</strong>
+  <strong>C++ 那些事 | 从入门到进阶的现代 C++（C++11/14/17/20/23）、STL 源码剖析与并发编程体系指南</strong>
 </p>
 
 </div>
@@ -91,9 +97,23 @@
 
 这是一个适合初学者从<u>**入门到进阶**</u>的仓库，解决了<u>**面试者与学习者**</u>想要<u>**深入 C++**</u> 及如何<u>**入坑 C++**</u> 的问题。除此之外，本仓库拓展了更加深入的源码分析，多线程并发等的知识，是一个比较全面的 C++ 学习从入门到进阶提升的仓库。
 
-> 🎯 **适合人群**: C++ 初学者、面试准备者、想系统学习 Modern C++ 的开发者
-> 📚 **涵盖内容**: C++11/14/17/20 新特性、STL 源码剖析、设计模式、并发编程
-> 🔧 **实践导向**: 配套完整代码示例和实战项目
+> 🎯 **适合人群**: C++ 初学者、校招/社招面试准备者、想系统学习 Modern C++ 与底层原理的工程师
+> 📚 **涵盖内容**: C++11/14/17/20/23 新特性、GCC STL 源码剖析、设计模式、多线程并发编程、RAII 惯用法与高频面试题
+> 🔧 **工程规范**: 支持 **CMake** 与 **Bazel (Bzlmod)** 双构建体系、GitHub Actions 跨平台自动编译验证与 `.clang-format` 统一规范（详见 [贡献指南 CONTRIBUTING.md](./CONTRIBUTING.md)）
+
+### 核心学习路线与在线专题直达（7 语言同步更新）
+
+> 💡 网站版支持全文检索、深色阅读排版及 **简中 / English / 日本語 / Español / Русский / Português / हिन्दी** 7 种语言一键切换：
+
+| 专题模块 | 核心知识点覆盖 | 在线图文教程（推荐阅读） | 仓库源码目录 |
+| :--- | :--- | :--- | :--- |
+| **C++ 核心面试问答** | 语言底层机制、内存布局、智能指针、STL 容器实现、移动语义与并发同步 | [C++ 面试题及答案总览](https://light-city.github.io/stories_things/zh/cpp-interview-questions/) | 全库配套代码 |
+| **C++ 基础与核心机制** | `const`、`static`、`sizeof` 对齐、`virtual` 与 `vptr/vtable` 虚表、宏、指针与引用 | [C++ 基础与底层机制专栏](https://light-city.github.io/stories_things/zh/cpp-things/) | [`basic_content/`](./basic_content) |
+| **现代 C++ (C++11~23)** | Lambda、右值引用、Concepts、Ranges、Modules、Coroutines、C++23 `deducing this` | [现代 C++20 专栏](https://light-city.github.io/stories_things/zh/modern-cpp/cpp20/) · [C++23 deducing this](https://light-city.github.io/stories_things/zh/modern-cpp/cpp23/deducing-this/) | [`cpp2.0/`](./cpp2.0) |
+| **GCC STL 源码剖析** | `vector` 扩容、红黑树 `rb_tree`、`hashtable`、`unordered_map`、`traits`、空基类优化 EBO | [GCC STL 源码剖析专栏](https://light-city.github.io/stories_things/zh/stl-source-analysis/) | [`src_analysis/stl/`](./src_analysis/stl) |
+| **多线程与并发编程** | `std::thread`、互斥锁、条件变量、原子操作与内存序、伪共享（False Sharing）与缓存行对齐 | [C++ 并发编程专栏](https://light-city.github.io/stories_things/zh/cpp-concurrency/) | [`concurrency/`](./concurrency) |
+| **惯用法与设计模式** | RAII 资源管理、PImpl 编译防火墙、Copy-and-Swap、`enum class`、CRTP 线程安全单例 | [C++ 惯用法专栏](https://light-city.github.io/stories_things/zh/cpp-idioms/) · [C++ 单例模式详解](https://light-city.github.io/stories_things/zh/design-patterns/singleton-pattern/) | [`codingStyleIdioms/`](./codingStyleIdioms) · [`design_pattern/`](./design_pattern) |
+| **实战训练与调试工具** | 10 日 C++ 速成练习、重点运算符/模板实战、`dbg-macro`、C++ Insights、GDB/ASAN 调试 | [10 日 C++ 速成实战](https://light-city.github.io/stories_things/zh/practical-exercises/10-day-cpp-crash-course/) | [`practical_exercises/`](./practical_exercises) · [`tool/`](./tool) |
 
 
 ### 重磅项目
@@ -134,17 +154,40 @@
 
 ### 项目运行
 
+本仓库同时支持 **CMake（推荐，开箱兼容 CLion / VS Code / Visual Studio）**、**Bazel (Bzlmod)**、**Docker** 与 **g++/clang++ 单文件编译**：
 
-#### 方式1: vscode + bazel
+#### 方式0: CMake 一键配置与编译（推荐）
 
-#### 方式2: docker
-
-新推出免开发环境，docker环境，大家可以pull下面镜像：
-
+```bash
+cmake -B build -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+cmake --build build -j
+ctest --test-dir build --output-on-failure
 ```
+
+#### 方式1: VS Code + Bazel
+
+仓库根目录已配置 `MODULE.bazel` 与 `WORKSPACE`，可直接编译并运行任意模块的 `BUILD` 目标：
+
+```bash
+bazel run //codingStyleIdioms/3_RAII:RAII
+bazel run //concurrency/Threading_In_CPlusPlus/1.thread:intro
+```
+
+#### 方式2: Docker 免配置环境
+
+无需在宿主机配置编译工具链，直接拉取预置镜像开箱体验：
+
+```bash
 docker pull xingfranics/cplusplusthings:latest
 ```
-#### 方式3: g++
+
+#### 方式3: g++ / clang++ 单文件快速编译
+
+```bash
+g++ -std=c++17 -Wall -Wextra -pthread basic_content/sizeof/blackclass.cpp -o blackclass && ./blackclass
+```
+
+> 欢迎提交 Issue 与 PR 参与共建！提交前请阅读 **[贡献指南 CONTRIBUTING.md](./CONTRIBUTING.md)** 与 **[行为准则 CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md)**。
 
 
 ### 视频学习本项目
@@ -302,7 +345,7 @@ C++2.0 是一个简称，意为「现代 C++」，包括 C++11/14/17/20。
   - [alias.cpp](./cpp2.0/cpp11/alias.cpp)
   - [template_template.cpp](./cpp2.0/cpp11/template_template.cpp)
 
-- [template template parameter](./cpp2.0/template_template.cpp)
+- [template template parameter](./cpp2.0/cpp11/template_template.cpp)
 
 - [type alias](./cpp2.0/cpp11/type_alias.cpp)
 
@@ -410,7 +453,7 @@ C++2.0 是一个简称，意为「现代 C++」，包括 C++11/14/17/20。
   - [延长声明周期](./learn_class/modern_cpp_30/reference/lifetime.cpp)
   - [引用折叠](./learn_class/modern_cpp_30/reference/collapses.cpp)
   - [完美转发](./learn_class/modern_cpp_30/reference/forward.cpp)
-  - [不要返回本地变量的引用](./learn_class/modern_cpp_30/reference/don'treturnReference.cpp)
+  - [返回局部对象与 NRVO 优化](./learn_class/modern_cpp_30/reference/ref.cpp)
 - [容器 1](./learn_class/modern_cpp_30/container1)
 - [容器 2](./learn_class/modern_cpp_30/container2)
 - [异常](./learn_class/modern_cpp_30/exception)

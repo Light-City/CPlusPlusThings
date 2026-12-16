@@ -17,6 +17,9 @@
 
 
 <p align="center">
+  <a href="https://github.com/Light-City/CPlusPlusThings/actions/workflows/ci.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/Light-City/CPlusPlusThings/ci.yml?style=flat-square&label=CI%20Build" alt="CI Build">
+  </a>
   <a href="https://github.com/Light-City/CPlusPlusThings/stargazers">
     <img src="https://img.shields.io/github/stars/Light-City/CPlusPlusThings?style=flat-square&color=yellow" alt="GitHub Stars">
   </a>
@@ -26,13 +29,16 @@
   <a href="https://github.com/Light-City/CPlusPlusThings/issues">
     <img src="https://img.shields.io/github/issues/Light-City/CPlusPlusThings?style=flat-square&color=red" alt="GitHub Issues">
   </a>
-  <a href="LICENSE">
-    <img src="https://img.shields.io/github/license/Light-City/CPlusPlusThings?style=flat-square&color=green" alt="License">
+  <a href="./LICENSE">
+    <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="MIT License">
+  </a>
+  <a href="https://light-city.github.io/stories_things/">
+    <img src="https://img.shields.io/badge/docs-7%20Languages-purple?style=flat-square" alt="Online Docs">
   </a>
 </p>
 
 <p align="center">
-  <strong>Stories About C++ | Your Journey from Beginner to Advanced | Deep Dive into Modern C++</strong>
+  <strong>Stories About C++ | Structured Modern C++11/14/17/20/23, GCC STL Internals & Concurrency Learning Guide</strong>
 </p>
 
 </div>
@@ -88,9 +94,23 @@ Online Learning Site: [Stories About C++](https://light-city.github.io/stories_t
 
 This repository is designed for beginners to advance from <u>**entry level to mastery**</u>. It addresses the needs of <u>**interviewees and learners**</u> who want to <u>**deeply understand C++**</u> and <u>**get started with C++**</u>. Beyond the fundamentals, this repository also covers more advanced topics such as in-depth source code analysis and multi-threaded concurrency. It is a comprehensive C++ learning resource, from beginner to advanced improvement.
 
-> 🎯 **Target Audience**: C++ beginners, interview candidates, developers wanting to systematically learn Modern C++
-> 📚 **Content Covered**: C++11/14/17/20 new features, STL source code analysis, design patterns, concurrency programming
-> 🔧 **Practice-Oriented**: Complete code examples and practical projects included
+> 🎯 **Target Audience**: C++ beginners, technical interview candidates, systems engineers mastering Modern C++
+> 📚 **Content Covered**: Modern C++11/14/17/20/23 features, GCC STL source-code internals, design patterns, multithreading concurrency, RAII idioms & interview questions
+> 🔧 **Engineering Standards**: Dual **CMake** + **Bazel (Bzlmod)** build support, GitHub Actions CI matrix, and `.clang-format` rules (see [CONTRIBUTING.md](./CONTRIBUTING.md))
+
+### Learning Roadmap & Online Documentation Hub (7 Languages)
+
+> 💡 Read online with full-text search in **English / 简体中文 / 日本語 / Español / Русский / Português / हिन्दी**:
+
+| Module | Key Topics Covered | Online Tutorial Hub | Source Code |
+| :--- | :--- | :--- | :--- |
+| **C++ Interview Q&A** | High-frequency C++ interview questions: memory layout, smart pointers, STL internals, move semantics, concurrency | [C++ Interview Questions & Answers](https://light-city.github.io/stories_things/cpp-interview-questions/) | Companion Repo |
+| **C++ Fundamentals & Memory** | `const`, `static`, `sizeof` padding, `virtual` & `vptr/vtable` dispatch, macros, pointers vs references | [C++ Fundamentals & Internals](https://light-city.github.io/stories_things/cpp-things/) | [`basic_content/`](./basic_content) |
+| **Modern C++ (C++11–23)** | Lambdas, move semantics, Concepts, Ranges, Modules, Coroutines, C++23 `deducing this` | [Modern C++20 Guide](https://light-city.github.io/stories_things/modern-cpp/cpp20/) · [C++23 deducing this](https://light-city.github.io/stories_things/modern-cpp/cpp23/deducing-this/) | [`cpp2.0/`](./cpp2.0) |
+| **GCC STL Source Analysis** | `std::vector` growth, `rb_tree`, `hashtable`, `unordered_map`, iterator traits & Empty Base Optimization (EBO) | [GCC STL Source Analysis](https://light-city.github.io/stories_things/stl-source-analysis/) | [`src_analysis/stl/`](./src_analysis/stl) |
+| **Multithreading & Concurrency** | `std::thread`, mutexes, condition variables, atomics & memory ordering, CPU cache lines & false sharing | [C++ Concurrency Guide](https://light-city.github.io/stories_things/cpp-concurrency/) | [`concurrency/`](./concurrency) |
+| **C++ Idioms & Design Patterns** | RAII, PImpl compilation firewall, Copy-and-Swap, `enum class`, CRTP thread-safe Singleton | [C++ Idioms](https://light-city.github.io/stories_things/cpp-idioms/) · [Singleton Pattern](https://light-city.github.io/stories_things/design-patterns/singleton-pattern/) | [`codingStyleIdioms/`](./codingStyleIdioms) · [`design_pattern/`](./design_pattern) |
+| **Hands-On Practice & Tooling** | 10-Day C++ Crash Course, operator/template exercises, `dbg-macro`, C++ Insights, GDB/ASan debugging | [10-Day C++ Crash Course](https://light-city.github.io/stories_things/practical-exercises/10-day-cpp-crash-course/) | [`practical_exercises/`](./practical_exercises) · [`tool/`](./tool) |
 
 
 ### Featured Projects
@@ -131,17 +151,40 @@ If you find this helpful, follow me~
 
 ### Project Setup
 
+This repository supports **CMake (recommended for CLion, VS Code, Visual Studio & CI)**, **Bazel (Bzlmod)**, **Docker**, and standalone **g++ / clang++**:
 
-#### Method 1: VSCode + Bazel
+#### Method 0: CMake (Recommended)
 
-#### Method 2: Docker
-
-A Docker environment without development setup is now available. You can pull the following image:
-
+```bash
+cmake -B build -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+cmake --build build -j
+ctest --test-dir build --output-on-failure
 ```
+
+#### Method 1: VS Code + Bazel
+
+Both `MODULE.bazel` (Bzlmod) and `WORKSPACE` are configured out of the box:
+
+```bash
+bazel run //codingStyleIdioms/3_RAII:RAII
+bazel run //concurrency/Threading_In_CPlusPlus/1.thread:intro
+```
+
+#### Method 2: Docker (Zero Local Setup)
+
+Pull the pre-built development container image:
+
+```bash
 docker pull xingfranics/cplusplusthings:latest
 ```
-#### Method 3: g++
+
+#### Method 3: Standalone g++ / clang++
+
+```bash
+g++ -std=c++17 -Wall -Wextra -pthread basic_content/sizeof/blackclass.cpp -o blackclass && ./blackclass
+```
+
+> Contributions are welcome! Please read **[CONTRIBUTING.md](./CONTRIBUTING.md)** and **[CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md)** before submitting pull requests.
 
 
 ### Video Tutorials
@@ -407,7 +450,7 @@ Learning Material: https://downdemo.gitbook.io/cpp-concurrency-in-action-2ed/
   - [Lifetime Extension](./learn_class/modern_cpp_30/reference/lifetime.cpp)
   - [Reference Collapsing](./learn_class/modern_cpp_30/reference/collapses.cpp)
   - [Perfect Forwarding](./learn_class/modern_cpp_30/reference/forward.cpp)
-  - [Don't Return Reference of Local Variable](./learn_class/modern_cpp_30/reference/don'treturnReference.cpp)
+  - [Returning Local Objects & NRVO](./learn_class/modern_cpp_30/reference/ref.cpp)
 - [Containers 1](./learn_class/modern_cpp_30/container1)
 - [Containers 2](./learn_class/modern_cpp_30/container2)
 - [Exceptions](./learn_class/modern_cpp_30/exception)

@@ -1,0 +1,23 @@
+name: "📝 教程勘误或内容完善 | Documentation / Tutorial Improvement"
+description: "反馈教程概念表述不严谨、编译器版本差异说明缺失、错别字或补充新专题建议"
+title: "[Docs]: "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前建议先对照 **[《C++那些事》在线最新版](https://light-city.github.io/stories_things/zh/)** 确认该问题是否已在最新文档中修订。
+  - type: input
+    id: location
+    attributes:
+      label: "涉及章节或文件路径 (Article URL or Markdown Path)"
+      placeholder: "例如：https://light-city.github.io/stories_things/zh/cpp-things/sizeof/ 或 basic_content/sizeof/README.md"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: "勘误详情或改进建议 (Details & C++ Standard Reference)"
+      description: "如涉及 C++ 标准条款（cppreference / ISO C++ 草案）或不同编译器（GCC / Clang / MSVC）差异，欢迎一并附上。"
+    validations:
+      required: true

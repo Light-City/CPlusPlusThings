@@ -16,22 +16,26 @@ class Customer {
 // 形式一 通过一个类，重载了操作符()的方式，形成了一个仿函数（函数对象）
 class CustomerHash {
 public:
-    size_t operator()(const Customer &c) const {
-//        return ...;
+    size_t operator()(const Customer &) const {
+        return 0;
     }
 };
 
 // 形式二 这个方法实际是通过指定了一个函数指针的方式来通知容器，对于这个自定义类到底应该使用哪个hash function
-size_t customer_hash_func(const Customer &t) {
-//    return ...;
+size_t customer_hash_func(const Customer &) {
+    return 0;
 }
 // 形式三 以struct hash 偏特化形式实现hash function
 namespace std {     // 必须放在std里面
     template<>
-    struct hash<Customer> : public __hash_base<size_t, Customer> {      // 继承不继承都可以!
+    struct hash<Customer>
+#ifdef __GLIBCXX__
+        : public __hash_base<size_t, Customer> // libstdc++ 内部基类，标准 C++11 起无需继承
+#endif
+    {
         size_t
-        operator()(const Customer&s) const noexcept {
-//            return ...;
+        operator()(const Customer &) const noexcept {
+            return 0;
         }
     };
 }

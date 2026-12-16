@@ -1,4 +1,6 @@
-# 初始化列表与赋值
+> 本文档由 [C++那些事网站](https://light-city.github.io/stories_things/cpp-idioms/class-initializer-list/) 同步生成，网站版本含多语言与更新排版。
+
+# C++ 类初始化列表惯用法
 
 - const成员的初始化只能在构造函数初始化列表中进行
 - 引用成员的初始化也只能在构造函数初始化列表中进行
@@ -208,4 +210,3 @@ Animal(int age, std::string name) : age_(age), name_(name) {
     std::cout << "Animal(int age) is called" << std::endl;
 }
 ```
-

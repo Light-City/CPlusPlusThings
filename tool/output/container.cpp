@@ -24,9 +24,9 @@ int main() {
 
   vector<char> v{'a', 'b'};
   cout << v << endl;
-  set<char *> vs{"a", "b"};
+  set<const char *> vs{"a", "b"};
   cout << vs << endl;
 
-  map<int, char *> mm{{1, "23"}, {2, "234hi"}};
+  map<int, const char *> mm{{1, "23"}, {2, "234hi"}};
   cout << mm << endl;
 }

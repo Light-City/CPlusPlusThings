@@ -6,6 +6,7 @@
 #define MORDEN_C_OUTPUT_CONTAINER_H
 
 #include <ostream>     // std::ostream
+#include <string>      // std::string
 #include <type_traits> // std::false_type/true_type/decay_t/is_same_v
 #include <utility>     // std::declval/pair
 
@@ -50,6 +51,13 @@ template <typename T> int ischarOrString(T &elem) {
   else
     return ORD;
 }
+
+template <typename T, typename U>
+std::ostream &operator<<(std::ostream &os, const std::pair<T, U> &pr);
+
+template <typename T, typename = std::enable_if_t<!has_output_function_v<T>>>
+auto operator<<(std::ostream &os, const T &container)
+    -> decltype(container.begin(), container.end(), os);
 
 template <typename T> void output(T &elem, int type, std::ostream &os) {
   switch (type) {
@@ -112,7 +120,7 @@ std::ostream &operator<<(std::ostream &os, const std::pair<T, U> &pr) {
 // }
 
 // 针对没有输出函数的容器处理
-template <typename T, typename = std::enable_if_t<!has_output_function_v<T>>>
+template <typename T, typename>
 auto operator<<(std::ostream &os, const T &container)
     -> decltype(container.begin(), container.end(), os) {
   os << "{ ";

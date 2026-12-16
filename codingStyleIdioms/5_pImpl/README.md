@@ -1,4 +1,6 @@
-# C++惯用法之pImpl
+> 本文档由 [C++那些事网站](https://light-city.github.io/stories_things/cpp-idioms/pimpl/) 同步生成，网站版本含多语言与更新排版。
+
+# C++ Pimpl 惯用法
 
 “指向实现的指针”或“pImpl”是一种 C++ 编程技巧,它将类的实现细节从对象表示中移除，放到一个分离的类中，并以一个不透明的指针进行访问。
 
