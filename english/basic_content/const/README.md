@@ -3,7 +3,7 @@
 
 ## 1.The Definition Of const
 
-Const type is that people use type specifier **const** signiture type to demonstrate，const variables or objects can not be updated。
+Const type is that people use type specifier **const** signature type to demonstrate，const variables or objects can not be updated。
 
 ## 2. Effect Of Const
 
