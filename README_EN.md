@@ -106,6 +106,11 @@ cd CPlusPlusThings
 cmake -B build -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 cmake --build build -j
 ctest --test-dir build --output-on-failure
+
+# Optional: run with AddressSanitizer + UBSan
+cmake -B build-asan -DENABLE_ASAN=ON
+cmake --build build-asan --target cpp2_0_cpp17__std_variant cpp2_0_cpp20__concepts_and_ranges -j
+ctest --test-dir build-asan -R "cpp2_0_cpp" --output-on-failure
 ```
 
 ### Option 2: Bazel (Bzlmod)
@@ -165,6 +170,7 @@ g++ -std=c++17 -Wall -Wextra -pthread basic_content/sizeof/blackclass.cpp -o bla
 <summary><strong>3. Modern C++ Features (cpp2.0/ & Online C++17/20/23 Guides)</strong></summary>
 
 - **C++11 Repository Examples ([`cpp2.0/cpp11/`](./cpp2.0/cpp11))**: [Variadic Templates](./cpp2.0/cpp11/variadic) · [`nullptr`](./cpp2.0/cpp11/nullptr.cpp) · [`auto` & Range-based `for`](./cpp2.0/cpp11/auto.cpp) · [Uniform Initialization](./cpp2.0/cpp11/uniform_initialization.cpp) · [`initializer_list`](./cpp2.0/cpp11/initializer.cpp) · [`explicit`](./cpp2.0/cpp11/explicit.cpp) · [`=default`/`=delete`](./cpp2.0/cpp11/default_delete.cpp) · [Alias Templates](./cpp2.0/cpp11/alias.cpp) · [Template Template Parameters](./cpp2.0/cpp11/template_template.cpp) · [Type Aliases](./cpp2.0/cpp11/type_alias.cpp) · [`noexcept`](./cpp2.0/cpp11/noexcept.cpp) · [`override`](./cpp2.0/cpp11/override.cpp) · [`final`](./cpp2.0/cpp11/final.cpp) · [`decltype`](./cpp2.0/cpp11/decltype.cpp) · [Lambdas](./cpp2.0/cpp11/lambda.cpp) · [Rvalue References](./cpp2.0/cpp11/rvalue.cpp) · [Move-Aware Class](./cpp2.0/cpp11/move.cpp) · [Custom Hash](./cpp2.0/cpp11/hash.cpp) · [`std::tuple`](./cpp2.0/cpp11/tuple.cpp)
+- **C++17 / C++20 Repository Examples**: [`cpp2.0/cpp17/`](./cpp2.0/cpp17) ([`std_variant.cpp`](./cpp2.0/cpp17/std_variant.cpp) · [`string_view_safety.cpp`](./cpp2.0/cpp17/string_view_safety.cpp) · [`structured_bindings.cpp`](./cpp2.0/cpp17/structured_bindings.cpp)) · [`cpp2.0/cpp20/`](./cpp2.0/cpp20) ([`concepts_and_ranges.cpp`](./cpp2.0/cpp20/concepts_and_ranges.cpp) · [`bit_cast_and_span.cpp`](./cpp2.0/cpp20/bit_cast_and_span.cpp))
 - **C++14 / 17 / 20 / 23 Guides (Online Docs)**: [C++17 Features](https://light-city.github.io/stories_things/modern-cpp/cpp17/) · [C++20 Concepts, Ranges, Coroutines & Modules](https://light-city.github.io/stories_things/modern-cpp/cpp20/) · [C++23 `deducing this`](https://light-city.github.io/stories_things/modern-cpp/cpp23/deducing-this/)
 
 </details>

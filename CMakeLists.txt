@@ -12,10 +12,26 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 find_package(Threads REQUIRED)
 include(CTest)
 
+option(ENABLE_ASAN "Enable AddressSanitizer + UBSan on GCC/Clang" OFF)
+option(ENABLE_TSAN "Enable ThreadSanitizer on GCC/Clang" OFF)
+
+if(ENABLE_ASAN AND ENABLE_TSAN)
+  message(FATAL_ERROR "ENABLE_ASAN and ENABLE_TSAN cannot be enabled simultaneously.")
+endif()
+
 function(cpp_things_add_example target_name include_dir)
   add_executable(${target_name} ${ARGN})
   target_include_directories(${target_name} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/${include_dir}")
   target_link_libraries(${target_name} PRIVATE Threads::Threads)
+  if(NOT MSVC)
+    if(ENABLE_ASAN)
+      target_compile_options(${target_name} PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer)
+      target_link_options(${target_name} PRIVATE -fsanitize=address,undefined)
+    elseif(ENABLE_TSAN)
+      target_compile_options(${target_name} PRIVATE -fsanitize=thread -fno-omit-frame-pointer)
+      target_link_options(${target_name} PRIVATE -fsanitize=thread)
+    endif()
+  endif()
 endfunction()
 
 # Auto-verified positive tutorial targets (252 targets across all modules).
@@ -286,4 +302,23 @@ cpp_things_add_example(practical_exercises_key_exercises__operator_cast "practic
 cpp_things_add_example(tool_output__container "tool/output" "tool/output/container.cpp")
 if(BUILD_TESTING)
   add_test(NAME tool_output__container COMMAND tool_output__container)
+endif()
+
+# Modern C++17 & C++20 verified examples
+cpp_things_add_example(cpp2_0_cpp17__std_variant "cpp2.0/cpp17" "cpp2.0/cpp17/std_variant.cpp")
+cpp_things_add_example(cpp2_0_cpp17__string_view_safety "cpp2.0/cpp17" "cpp2.0/cpp17/string_view_safety.cpp")
+cpp_things_add_example(cpp2_0_cpp17__structured_bindings "cpp2.0/cpp17" "cpp2.0/cpp17/structured_bindings.cpp")
+
+cpp_things_add_example(cpp2_0_cpp20__concepts_and_ranges "cpp2.0/cpp20" "cpp2.0/cpp20/concepts_and_ranges.cpp")
+target_compile_features(cpp2_0_cpp20__concepts_and_ranges PRIVATE cxx_std_20)
+
+cpp_things_add_example(cpp2_0_cpp20__bit_cast_and_span "cpp2.0/cpp20" "cpp2.0/cpp20/bit_cast_and_span.cpp")
+target_compile_features(cpp2_0_cpp20__bit_cast_and_span PRIVATE cxx_std_20)
+
+if(BUILD_TESTING)
+  add_test(NAME cpp2_0_cpp17__std_variant COMMAND cpp2_0_cpp17__std_variant)
+  add_test(NAME cpp2_0_cpp17__string_view_safety COMMAND cpp2_0_cpp17__string_view_safety)
+  add_test(NAME cpp2_0_cpp17__structured_bindings COMMAND cpp2_0_cpp17__structured_bindings)
+  add_test(NAME cpp2_0_cpp20__concepts_and_ranges COMMAND cpp2_0_cpp20__concepts_and_ranges)
+  add_test(NAME cpp2_0_cpp20__bit_cast_and_span COMMAND cpp2_0_cpp20__bit_cast_and_span)
 endif()

@@ -106,6 +106,11 @@ cd CPlusPlusThings
 cmake -B build -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 cmake --build build -j
 ctest --test-dir build --output-on-failure
+
+# 可选：开启 AddressSanitizer + UBSan 检测
+cmake -B build-asan -DENABLE_ASAN=ON
+cmake --build build-asan --target cpp2_0_cpp17__std_variant cpp2_0_cpp20__concepts_and_ranges -j
+ctest --test-dir build-asan -R "cpp2_0_cpp" --output-on-failure
 ```
 
 ### 方式二：Bazel (Bzlmod)
@@ -165,6 +170,7 @@ g++ -std=c++17 -Wall -Wextra -pthread basic_content/sizeof/blackclass.cpp -o bla
 <summary><strong>3. 现代 C++ 新特性（cpp2.0/ 与在线 C++17/20/23 专栏）</strong></summary>
 
 - **C++11 仓库示例（[`cpp2.0/cpp11/`](./cpp2.0/cpp11)）**：[Variadic Templates](./cpp2.0/cpp11/variadic) · [`nullptr`](./cpp2.0/cpp11/nullptr.cpp) · [`auto` 与范围 `for`](./cpp2.0/cpp11/auto.cpp) · [统一初始化](./cpp2.0/cpp11/uniform_initialization.cpp) · [`initializer_list`](./cpp2.0/cpp11/initializer.cpp) · [`explicit`](./cpp2.0/cpp11/explicit.cpp) · [`=default`/`=delete`](./cpp2.0/cpp11/default_delete.cpp) · [模板别名 `alias`](./cpp2.0/cpp11/alias.cpp) · [模板模板参数](./cpp2.0/cpp11/template_template.cpp) · [类型别名](./cpp2.0/cpp11/type_alias.cpp) · [`noexcept`](./cpp2.0/cpp11/noexcept.cpp) · [`override`](./cpp2.0/cpp11/override.cpp) · [`final`](./cpp2.0/cpp11/final.cpp) · [`decltype`](./cpp2.0/cpp11/decltype.cpp) · [Lambda](./cpp2.0/cpp11/lambda.cpp) · [右值引用](./cpp2.0/cpp11/rvalue.cpp) · [移动语义类](./cpp2.0/cpp11/move.cpp) · [自定义 Hash](./cpp2.0/cpp11/hash.cpp) · [`tuple`](./cpp2.0/cpp11/tuple.cpp)
+- **C++17 / C++20 仓库示例**：[`cpp2.0/cpp17/`](./cpp2.0/cpp17)（[`std_variant.cpp`](./cpp2.0/cpp17/std_variant.cpp) · [`string_view_safety.cpp`](./cpp2.0/cpp17/string_view_safety.cpp) · [`structured_bindings.cpp`](./cpp2.0/cpp17/structured_bindings.cpp)）· [`cpp2.0/cpp20/`](./cpp2.0/cpp20)（[`concepts_and_ranges.cpp`](./cpp2.0/cpp20/concepts_and_ranges.cpp) · [`bit_cast_and_span.cpp`](./cpp2.0/cpp20/bit_cast_and_span.cpp)）
 - **C++14 / 17 / 20 / 23 进阶指南（在线文档）**：[C++17 核心特性](https://light-city.github.io/stories_things/zh/modern-cpp/cpp17/) · [C++20 Concepts / Ranges / Coroutines / Modules](https://light-city.github.io/stories_things/zh/modern-cpp/cpp20/) · [C++23 `deducing this`](https://light-city.github.io/stories_things/zh/modern-cpp/cpp23/deducing-this/)
 
 </details>
