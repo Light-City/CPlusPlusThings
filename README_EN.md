@@ -134,6 +134,8 @@ docker pull xingfranics/cplusplusthings:latest
 g++ -std=c++17 -Wall -Wextra -pthread basic_content/sizeof/blackclass.cpp -o blackclass && ./blackclass
 ```
 
+The program prints a single number. Why is `sizeof(A)` nonzero when `A` has no data members? Print `sizeof(A[3])` as well and consider how adjacent elements get distinct addresses. Compare the examples on [empty classes, alignment and inheritance](https://light-city.github.io/stories_things/cpp-things/sizeof/?utm_source=github&utm_medium=referral&utm_campaign=cpp_labs&utm_content=quickstart_en).
+
 ---
 
 ## Complete Directory Index

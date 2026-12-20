@@ -1,5 +1,3 @@
-> 本文档由 [C++那些事网站](https://light-city.github.io/stories_things/cpp-things/macro/) 同步生成，网站版本含多语言与更新排版。
-
 # C++ 宏与条件编译
 
 ## 关于作者：
@@ -71,19 +69,22 @@ cout<<str1<<" "<<str1.size()<<endl;
 asda bac 8
 ```
 
-### 1.2 符号连接操作符（##）
+### 1.2 标记拼接操作符（##）
 
-**“##”是一种分隔连接方式，它的作用是先分隔，然后进行强制连接。将宏定义的多个形参转换成一个实际参数名。**
+`##` 将两侧的标记拼成一个合法的预处理标记。新名字可以在这一行首次声明。下面两行分别定义了 `api_VERSION` 和 `api_7`，都不需要提前声明。
 
-注意事项：
+```cpp
+#define VERSION 7
+#define RAW_CAT(a, b) a ## b
+#define CAT(a, b) RAW_CAT(a, b)
 
-**（1）当用##连接形参时，##前后的空格可有可无。**
+int RAW_CAT(api_, VERSION) = 1;
+int CAT(api_, VERSION) = 2;
+```
 
-**（2）连接后的实际参数名，必须为实际存在的参数名或是编译器已知的宏定义。**
+先猜一下两个名字，再保存为 `expand.cpp`，运行 `c++ -E -P expand.cpp`。直接参与 `##` 拼接的参数会保留原来的拼写，外层 `CAT` 则先展开 `VERSION`。完整实验见[两层宏的预处理输出与条件编译对照表](https://light-city.github.io/stories_things/zh/cpp-things/macro/?utm_source=github&utm_medium=referral&utm_campaign=cpp_labs&utm_content=macro_zh)。
 
-**（3）如果##后的参数本身也是一个宏的话，##会阻止这个宏的展开。**
-
-示例：
+下面的 `expA` 在表达式里使用拼接后的名字，所以此处的 `gc_hello` 必须已经声明。`expB` 拼出的 `gc_hello1` 会在重新扫描时展开为字符串。
 
 ```c++
 
@@ -104,7 +105,7 @@ int main() {
 
 **当定义的宏不能用一行表达完整时，可以用”\”表示下一行继续此宏的定义。**
 
-**注意 \ 前留空格。**
+把反斜杠紧挨着换行符。只有需要隔开标记时才需要在前面留空格。
 
 ```c++
 #define MAX(a,b) ((a)>(b) ? (a) \

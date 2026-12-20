@@ -69,19 +69,22 @@ Output：
 asda bac 8
 ```
 
-### 1.2 Symbolic join operator（##）
+### 1.2 Token pasting (`##`)
 
-**“##” It's a separate connection. Its function is to separate and then force the connection.Converts multiple parameters defined by a macro to an actual parameter name.**
+The result of `##` must be one valid preprocessing token. You can declare a new name on the same line. These declarations introduce `api_VERSION` and `api_7`.
 
-Attention：
+```cpp
+#define VERSION 7
+#define RAW_CAT(a, b) a ## b
+#define CAT(a, b) RAW_CAT(a, b)
 
-**（1）When use ## connecting parameters，##The space before and after is optional**
+int RAW_CAT(api_, VERSION) = 1;
+int CAT(api_, VERSION) = 2;
+```
 
-**（2）Actual parameter name after connection，Must be an actual parameter name or a macro definition known to the compiler**
+Save this as `expand.cpp` and run `c++ -E -P expand.cpp`. Arguments adjacent to `##` keep their spelling during that substitution. The outer `CAT` expands `VERSION` before calling `RAW_CAT`. See the [preprocessor output and the three compiler flag cases](https://light-city.github.io/stories_things/cpp-things/macro/?utm_source=github&utm_medium=referral&utm_campaign=cpp_labs&utm_content=macro_en).
 
-**（3）If ## the parameter itself is a macro，## will prevent the macro from expanding.**
-
-ex：
+The next example uses `gc_hello` in an expression, so that variable needs a declaration. The preprocessor rescans `gc_hello1` and expands it to a string literal.
 
 ```c++
 
@@ -102,7 +105,7 @@ int main() {
 
 **When the defined macro cannot be expressed completely in one line, you can use "\" to indicate the next line to continue the macro definition **
 
-**Leave a space before \ **
+Place the backslash immediately before the newline. Only add a space before it if the tokens need separation.
 
 ```c++
 #define MAX(a,b) ((a)>(b) ? (a) \

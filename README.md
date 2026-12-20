@@ -134,6 +134,8 @@ docker pull xingfranics/cplusplusthings:latest
 g++ -std=c++17 -Wall -Wextra -pthread basic_content/sizeof/blackclass.cpp -o blackclass && ./blackclass
 ```
 
+这段程序只打印一个数字。空类 `A` 没有数据成员，为什么 `sizeof(A)` 仍然大于零？试着再打印 `sizeof(A[3])`，看看数组里相邻对象如何拥有不同的地址。再对照[空类、对齐和继承的内存布局实验](https://light-city.github.io/stories_things/zh/cpp-things/sizeof/?utm_source=github&utm_medium=referral&utm_campaign=cpp_labs&utm_content=quickstart_zh)。
+
 ---
 
 ## 完整目录索引

@@ -1,6 +1,6 @@
 # Understand C and C + + struct
 
-
+Compile [struct_func_func.cpp](./struct_func_func.cpp), then change `struct Base base;` to `Base base;`. The function `Base()` hides the type name in ordinary lookup. Writing `struct` makes the declaration unambiguous. Try the [C11 and C++17 examples side by side](https://light-city.github.io/stories_things/cpp-things/struct/?utm_source=github&utm_medium=referral&utm_campaign=cpp_labs&utm_content=struct_en).
 
 ![](../img/wechat.jpg)
 

@@ -1,6 +1,7 @@
 - [重磅项目](#重磅项目)
   - [学习方式](#学习方式)
   - [HOT: 新增项目](#hot-新增项目)
+    - [用 Python 调用 C++ 排序](#用-python-调用-c-排序)
     - [线程池](#线程池)
     - [内存池](#内存池)
   - [手把手100行写一个简易版Mutex](#手把手100行写一个简易版mutex)
@@ -24,6 +25,12 @@
 
 
 ## HOT: 新增项目
+
+### 用 Python 调用 C++ 排序
+
+同样的 10,000 个整数，先按升序传入，再用固定种子打乱。把 Python 的 `sorted` 与通过 pybind11 调用的 `std::sort` 放在一起比较，两次测试中谁更快？计时要覆盖列表转向量、排序和返回列表，并在计时前验证结果正确、输入未被修改。
+
+[两个文件构建 pybind11 扩展，复现排序实验](https://light-city.github.io/stories_things/zh/cpp-projects/pybind11-python-cpp/?utm_source=github&utm_medium=referral&utm_campaign=cpp_labs&utm_content=projects_zh#benchmark)。如果数据本来就接近有序，可以只交换两个元素再测一次。
 
 ### 线程池
 

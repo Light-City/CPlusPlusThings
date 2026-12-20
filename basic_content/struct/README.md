@@ -1,6 +1,6 @@
-> 本文档由 [C++那些事网站](https://light-city.github.io/stories_things/cpp-things/struct/) 同步生成，网站版本含多语言与更新排版。
-
 # C++ struct 结构体
+
+运行 [struct_func_func.cpp](./struct_func_func.cpp) 时，试着把 `struct Base base;` 改成 `Base base;`。同名函数 `Base()` 隐藏了普通查找中的类型名，写出 `struct` 可以消除歧义。参见[C11 和 C++17 的并排示例与名称查找实验](https://light-city.github.io/stories_things/zh/cpp-things/struct/?utm_source=github&utm_medium=referral&utm_campaign=cpp_labs&utm_content=struct_zh)。
 
 ## 关于作者：
 
