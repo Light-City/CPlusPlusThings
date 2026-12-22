@@ -197,7 +197,7 @@ g++ -std=c++17 -Wall -Wextra -pthread basic_content/sizeof/blackclass.cpp -o bla
 - **C++ 惯用法（[`codingStyleIdioms/`](./codingStyleIdioms)）**：
   - [1. 类初始化列表](./codingStyleIdioms/1_classInitializers) · [2. 枚举类（`enum class`）替代传统枚举](./codingStyleIdioms/2_enumclass) · [3. RAII 资源获取即初始化](./codingStyleIdioms/3_RAII) · [4. Copy-and-Swap](./codingStyleIdioms/4_copy-swap) · [5. PImpl 编译防火墙](./codingStyleIdioms/5_pImpl)
 - **设计模式（[`design_pattern/`](./design_pattern)）**：
-  - [单例模式](./design_pattern/singleton) · [生产者-消费者模式](./design_pattern/producer_consumer)
+  - [单例模式](./design_pattern/singleton) · [生产者-消费者模式](./design_pattern/producer_consumer) · [自注册工厂模式](./design_pattern/factory_registry) · [`weak_ptr` 线程安全观察者模式](./design_pattern/observer) · [现代 C++ 策略模式（`function`/`variant`/Policy）](./design_pattern/strategy)
 
 </details>
 

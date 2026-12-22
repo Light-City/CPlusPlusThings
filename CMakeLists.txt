@@ -322,3 +322,14 @@ if(BUILD_TESTING)
   add_test(NAME cpp2_0_cpp20__concepts_and_ranges COMMAND cpp2_0_cpp20__concepts_and_ranges)
   add_test(NAME cpp2_0_cpp20__bit_cast_and_span COMMAND cpp2_0_cpp20__bit_cast_and_span)
 endif()
+
+# Modern C++ Design Patterns
+cpp_things_add_example(design_pattern_factory_registry__factory_registry "design_pattern/factory_registry" "design_pattern/factory_registry/factory_registry.cpp")
+cpp_things_add_example(design_pattern_observer__observer_weak_ptr "design_pattern/observer" "design_pattern/observer/observer_weak_ptr.cpp")
+cpp_things_add_example(design_pattern_strategy__strategy_modern "design_pattern/strategy" "design_pattern/strategy/strategy_modern.cpp")
+
+if(BUILD_TESTING)
+  add_test(NAME design_pattern_factory_registry__factory_registry COMMAND design_pattern_factory_registry__factory_registry)
+  add_test(NAME design_pattern_observer__observer_weak_ptr COMMAND design_pattern_observer__observer_weak_ptr)
+  add_test(NAME design_pattern_strategy__strategy_modern COMMAND design_pattern_strategy__strategy_modern)
+endif()

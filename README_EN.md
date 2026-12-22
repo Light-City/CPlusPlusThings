@@ -197,7 +197,7 @@ Deep dives into GCC 4.9.1 libstdc++ container internals and generic programming 
 - **C++ Idioms ([`codingStyleIdioms/`](./codingStyleIdioms))**:
   - [1. Member Initializer Lists](./codingStyleIdioms/1_classInitializers) · [2. Scoped Enums (`enum class`)](./codingStyleIdioms/2_enumclass) · [3. RAII](./codingStyleIdioms/3_RAII) · [4. Copy-and-Swap](./codingStyleIdioms/4_copy-swap) · [5. PImpl](./codingStyleIdioms/5_pImpl)
 - **Design Patterns ([`design_pattern/`](./design_pattern))**:
-  - [Singleton Pattern](./design_pattern/singleton) · [Producer-Consumer Pattern](./design_pattern/producer_consumer)
+  - [Singleton Pattern](./design_pattern/singleton) · [Producer-Consumer Pattern](./design_pattern/producer_consumer) · [Self-Registering Factory](./design_pattern/factory_registry) · [Thread-Safe `weak_ptr` Observer](./design_pattern/observer) · [Modern C++ Strategy (`function`/`variant`/Policy)](./design_pattern/strategy)
 
 </details>
 
