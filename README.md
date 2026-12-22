@@ -194,6 +194,7 @@ g++ -std=c++17 -Wall -Wextra -pthread basic_content/sizeof/blackclass.cpp -o bla
 - **并发编程（[`concurrency/`](./concurrency)）**：
   - *C++ Concurrency in Action*：[第一章](./concurrency/concurrency_v1/chapter1) · [第二章](./concurrency/concurrency_v1/chapter2)
   - *Threading in C++*：[线程介绍](./concurrency/Threading_In_CPlusPlus/1.thread) · [五种创建方式](./concurrency/Threading_In_CPlusPlus/2.create_type) · [`join` 与 `detach`](./concurrency/Threading_In_CPlusPlus/3.join_detach) · [`std::mutex`](./concurrency/Threading_In_CPlusPlus/4.mutex)
+  - *原子内存序与缓存行对齐*：[`memory_order_acquire_release.cpp`](./concurrency/memory_order/memory_order_acquire_release.cpp)
 - **C++ 惯用法（[`codingStyleIdioms/`](./codingStyleIdioms)）**：
   - [1. 类初始化列表](./codingStyleIdioms/1_classInitializers) · [2. 枚举类（`enum class`）替代传统枚举](./codingStyleIdioms/2_enumclass) · [3. RAII 资源获取即初始化](./codingStyleIdioms/3_RAII) · [4. Copy-and-Swap](./codingStyleIdioms/4_copy-swap) · [5. PImpl 编译防火墙](./codingStyleIdioms/5_pImpl)
 - **设计模式（[`design_pattern/`](./design_pattern)）**：

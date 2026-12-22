@@ -333,3 +333,9 @@ if(BUILD_TESTING)
   add_test(NAME design_pattern_observer__observer_weak_ptr COMMAND design_pattern_observer__observer_weak_ptr)
   add_test(NAME design_pattern_strategy__strategy_modern COMMAND design_pattern_strategy__strategy_modern)
 endif()
+
+# C++11/20 Atomic Memory Ordering & Cache-Line Alignment
+cpp_things_add_example(concurrency_memory_order__memory_order_acquire_release "concurrency/memory_order" "concurrency/memory_order/memory_order_acquire_release.cpp")
+if(BUILD_TESTING)
+  add_test(NAME concurrency_memory_order__memory_order_acquire_release COMMAND concurrency_memory_order__memory_order_acquire_release)
+endif()

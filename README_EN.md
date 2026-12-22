@@ -194,6 +194,7 @@ Deep dives into GCC 4.9.1 libstdc++ container internals and generic programming 
 - **Concurrency ([`concurrency/`](./concurrency))**:
   - *C++ Concurrency in Action*: [Chapter 1](./concurrency/concurrency_v1/chapter1) · [Chapter 2](./concurrency/concurrency_v1/chapter2)
   - *Threading in C++*: [Introduction](./concurrency/Threading_In_CPlusPlus/1.thread) · [Five Ways to Create Threads](./concurrency/Threading_In_CPlusPlus/2.create_type) · [`join` and `detach`](./concurrency/Threading_In_CPlusPlus/3.join_detach) · [`std::mutex`](./concurrency/Threading_In_CPlusPlus/4.mutex)
+  - *Atomic Memory Ordering & Cache-Line Alignment*: [`memory_order_acquire_release.cpp`](./concurrency/memory_order/memory_order_acquire_release.cpp)
 - **C++ Idioms ([`codingStyleIdioms/`](./codingStyleIdioms))**:
   - [1. Member Initializer Lists](./codingStyleIdioms/1_classInitializers) · [2. Scoped Enums (`enum class`)](./codingStyleIdioms/2_enumclass) · [3. RAII](./codingStyleIdioms/3_RAII) · [4. Copy-and-Swap](./codingStyleIdioms/4_copy-swap) · [5. PImpl](./codingStyleIdioms/5_pImpl)
 - **Design Patterns ([`design_pattern/`](./design_pattern))**:
