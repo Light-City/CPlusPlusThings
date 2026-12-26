@@ -8,7 +8,7 @@ class test3 {
 public:
   int value;
 
-  // constexpr const method - can't chanage the values of object fields and can
+  // constexpr const method - can't change the values of object fields and can
   // be evaluated at compile time.
   constexpr int getvalue() const { return (value); }
 

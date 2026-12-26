@@ -110,11 +110,11 @@ Implementation：[classic_practice.cpp](classic_practice.cpp)
 
 
 Sometimes we want certain constants to work only in classes. Because the macro constant defined by a is global, it can not achieve the purpose, so we want to use const to modify data members.The const data member does exist, but its meaning is not what we expected. 
-Data members are constants only for the lifetime of an objec. However, it is variable for the whole class, because the class can create multiple objects, and the values of const data members of different objects can be different.
+Data members are constants only for the lifetime of an object. However, it is variable for the whole class, because the class can create multiple objects, and the values of const data members of different objects can be different.
 
 
 
-Cannot be initialized in a class declaration const data memeber。The following usage is incorrect，Because the compiler does not know what the value of size is when the object of the class is not created.(c++11)
+Cannot be initialized in a class declaration const data member。The following usage is incorrect，Because the compiler does not know what the value of size is when the object of the class is not created.(c++11)
 
 ```c++
 class A 
