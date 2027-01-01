@@ -8,7 +8,7 @@
 
 ![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
 
-关于C与C++中struct内容：见[struct那些事](struct.md)
+关于C与C++中struct内容：见[struct那些事](../struct/README.md)
 
 总的来说，struct 更适合看成是一个数据结构的实现体，class 更适合看成是一个对象的实现体。
 

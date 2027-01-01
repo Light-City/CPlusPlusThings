@@ -16,7 +16,7 @@
 
 ## 2.vptr与vtable
 
-见[vptr_vtable那些事](vptr-vtable.md)
+见[vptr_vtable那些事](../vptr_vtable/README.md)
 
 ## 3.虚函数中默认参数
 
@@ -101,4 +101,4 @@ RTTI（Run-Time Type Identification)，通过运行时类型信息程序能够�
 
 ## 6.纯虚函数和抽象类
 
-见[纯虚函数和抽象类那些事](abstract.md)
+见[纯虚函数和抽象类那些事](../abstract/README.md)
